@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JakRadar AI Office</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#111;border-bottom:1px solid #292929}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:#ed2525}
+.sub{font-size:10px;color:#888;letter-spacing:2px;margin-top:6px}
+main{padding:18px;max-width:850px;margin:auto}
+.section{font-size:13px;color:#aaa;letter-spacing:1px;margin:25px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat,.employee,.panel{background:#151515;border:1px solid #292929;border-radius:12px;padding:15px}
+.stat small{color:#888}
+.stat strong{display:block;font-size:25px;margin-top:8px}
+.red{color:#ed2525}
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.employee{min-height:115px}
+.avatar{font-size:25px;margin-bottom:10px}
+.employee b{font-size:14px}
+.employee p{font-size:11px;color:#888;margin:6px 0}
+.status{font-size:10px;color:#f1b84b}
+.panel{margin-bottom:12px}
+.panel h3{font-size:14px;margin:0 0 10px}
+.panel p{font-size:12px;color:#aaa;line-height:1.6}
+input,textarea{width:100%;background:#090909;border:1px solid #333;border-radius:8px;padding:13px;color:white;font-size:13px;margin:7px 0}
+button{background:#e32626;color:white;border:0;border-radius:8px;padding:13px 16px;font-weight:bold;width:100%;margin-top:8px}
+.task{padding:12px 0;border-bottom:1px solid #292929;font-size:12px}
+.task:last-child{border:0}
+footer{text-align:center;color:#666;font-size:10px;padding:30px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}.team{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">JAK<span>RADAR</span> AI OFFICE</div>
+ <div class="sub">DIGITAL NEWSROOM · CONTROL CENTER</div>
+</header>
+<main>
+ <div class="section">OVERVIEW / RUANG REDAKSI</div>
+ <div class="stats">
+  <div class="stat"><small>AI EMPLOYEES</small><strong>06</strong></div>
+  <div class="stat"><small>TASK AKTIF</small><strong>00</strong></div>
+  <div class="stat"><small>BERITA DIPROSES</small><strong>00</strong></div>
+  <div class="stat"><small>STATUS SISTEM</small><strong class="red">DEMO</strong></div>
+ </div>
+
+ <div class="section">THE TEAM / KARYAWAN AI</div>
+ <div class="team">
+  <div class="employee"><div class="avatar">◈</div><b>FHEY</b><p>AI Manager</p><span class="status">● Menunggu perintah</span></div>
+  <div class="employee"><div class="avatar">⌕</div><b>DIXI</b><p>News Researcher</p><span class="status">● Siap bertugas</span></div>
+  <div class="employee"><div class="avatar">✎</div><b>MISCA</b><p>Creative Editor</p><span class="status">● Siap bertugas</span></div>
+  <div class="employee"><div class="avatar">⬡</div><b>FURY</b><p>Quality Control</p><span class="status">● Siap bertugas</span></div>
+  <div class="employee"><div class="avatar">▥</div><b>VLO</b><p>Business & Analytics</p><span class="status">● Siap bertugas</span></div>
+  <div class="employee"><div class="avatar">⌖</div><b>RADAR HUNTER</b><p>Threads Video Researcher</p><span class="status">● Menunggu API</span></div>
+ </div>
+
+ <div class="section">FHEY / COMMAND CENTER</div>
+ <div class="panel">
+  <h3>Berikan perintah kepada FHEY</h3>
+  <p>Tulis instruksi untuk simulasi alur kerja kantor redaksi.</p>
+  <textarea id="command" rows="3" placeholder="Contoh: Cari berita viral Jakarta hari ini..."></textarea>
+  <button onclick="sendCommand()">KIRIM PERINTAH</button>
+  <p id="reply">FHEY: Menunggu instruksi dari pimpinan.</p>
+ </div>
+
+ <div class="section">TASK BOARD / ANTREAN KERJA</div>
+ <div class="panel" id="tasks">
+  <div class="task">Belum ada tugas masuk.</div>
+ </div>
+ <div class="section">SYSTEM INFORMATION</div>
+ <div class="panel">
+  <h3>JakRadar AI Office v0.1</h3>
+  <p>Dashboard awal berhasil dimuat. Integrasi AI, database, penjadwalan otomatis, dan Threads API belum diaktifkan.</p>
+ </div>
+</main>
+<footer>JAKRADAR AI OFFICE · INTERNAL NEWSROOM SYSTEM</footer>
+<script>
+function sendCommand(){
+ const input=document.getElementById('command');
+ const value=input.value.trim();
+ if(!value){alert('Tulis perintah terlebih dahulu.');return;}
+ document.getElementById('reply').textContent='FHEY: Perintah diterima (simulasi). Integrasi AI belum aktif.';
+ const tasks=document.getElementById('tasks');
+ if(tasks.innerText.includes('Belum ada tugas')){
+  tasks.innerHTML='';
+ }
+ const item=document.createElement('div');
+ item.className='task';
+ item.textContent='FHEY · '+value+' · Menunggu integrasi AI';
+ tasks.prepend(item);
+ input.value='';
+}
+</script>
+</body>
+</html>
